@@ -14,7 +14,9 @@ An 8-qubit Qiskit implementation of Grover's search that finds the prime factors
 
 The search runs over the factor register only. With the ancilla in |−⟩, the oracle
 
-$$U_f\,|N\rangle|p\rangle|a\rangle = |N\rangle|p\rangle|a \oplus [\,p \mid N\,]\rangle$$
+```math
+U_f\,|N\rangle|p\rangle|a\rangle = |N\rangle|p\rangle|a \oplus [\,p \mid N\,]\rangle
+```
 
 becomes a phase flip on every candidate that divides N. A 3-qubit diffuser then amplifies those candidates.
 
@@ -66,7 +68,7 @@ requirements.txt
 
 ## Background
 
-This project started as an assessment for *ELEC4605 Quantum Devices and Computers* at UNSW Sydney (2025). The code was originally written in a Jupyter notebook and has been tidied into a single runnable script.
+This project started as an assessment for a quantum engineering program at UNSW Sydney (2025). The code was originally written in a Jupyter notebook and has been tidied into a single runnable script.
 
 ## Author
 

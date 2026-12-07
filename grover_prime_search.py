@@ -21,9 +21,8 @@ from qiskit.quantum_info import Statevector
 
 FIGURES = Path(__file__).parent / "figures"
 
-# ---------------------------------------------------------------------------
+
 # Registers and encoding
-# ---------------------------------------------------------------------------
 N_reg = QuantumRegister(4, "N")
 F_reg = QuantumRegister(3, "F")
 anc_reg = QuantumRegister(1, "anc")
@@ -54,9 +53,7 @@ def N_to_pattern(N: int) -> int:
     return 0 if N == 16 else N
 
 
-# ---------------------------------------------------------------------------
 # Part (a): oracle  U_f |N>|p>|a> = |N>|p>|a XOR [p divides N]>
-# ---------------------------------------------------------------------------
 def add_marking_block(qc, N_qubits, F_qubits, ancilla, N_pattern, factor_code):
     """Flip the ancilla only on the basis state |N_pattern>|factor_code>."""
     N_bits = int_to_bits_le(N_pattern, 4)
@@ -192,9 +189,8 @@ def quantum_marked_primes(N):
     return marked
 
 
-# ---------------------------------------------------------------------------
+
 # Part (b): Grover search on the factor register
-# ---------------------------------------------------------------------------
 def diffuser_on_F(qc: QuantumCircuit, Fqs):
     """3-qubit diffuser H^3 X^3 (CCZ) X^3 H^3: reflect F about its mean amplitude."""
     for q in Fqs:
@@ -303,9 +299,7 @@ def plot_all_outputs(shots: int = 1024, filename: str = "grover_outputs.png"):
     plt.close(fig)
 
 
-# ---------------------------------------------------------------------------
 # Main script
-# ---------------------------------------------------------------------------
 if __name__ == "__main__":
     FIGURES.mkdir(exist_ok=True)
 
